@@ -27,7 +27,7 @@ import ProfilePicImg from '../assets/profile-pic.jpeg';
 
 export const PROFILE = {
   name: 'Darren Anthony Beltham',
-  shortName: 'Darren Beltham',
+  shortName: 'Darren Anthony Beltham',
   role: 'Full-Stack Web Developer',
   location: 'Jakarta, Indonesia',
   email: 'darrenanthonybeltham@gmail.com',
