@@ -5,6 +5,7 @@ import MuzikImg from '../assets/Muzik.jpg';
 import PlanifyImg from '../assets/Planify.jpg';
 import CoinLensImg from '../assets/CoinLens.jpg';
 import BoxQImg from '../assets/BoxQ.jpeg';
+import AtelierImg from '../assets/atelier.png';
 
 import HashMicroSolutionImg from '../assets/HashMicro-SolutionPage.jpeg';
 import HashMicroProductImg from '../assets/HashMicro-ProductPage.jpeg';
@@ -100,8 +101,33 @@ export const PROJECTS = [
     liveUrl: 'https://scaleocean.com',
   },
   {
-    id: 'boxq',
+    id: 'atelierdex',
     index: '02',
+    title: 'AtelierDex',
+    tagline: '3D multiplayer Pokémon TCG stadium & real-time ranked arena',
+    category: 'Full-Stack',
+    domain: '3D Multiplayer · WebGL',
+    year: '2026',
+    featured: true,
+    image: AtelierImg,
+    summary:
+      'Full-stack real-time multiplayer Pokémon TCG web arena pairing Three.js 3D combat VFX, GSAP choreography, and procedural Web Audio SFX with server-authoritative 1v1 rooms, adaptive AI Gym Leaders, and a global ELO ladder.',
+    challenge:
+      'Browser-based card games often feel flat and static while remaining vulnerable to client-side tampering—such as DevTools hand-peeking or spoofed RNG—without a tactile tabletop feel or strict server authority.',
+    architecture:
+      'Next.js App Router, React, TypeScript, and Tailwind CSS frontend enhanced with Three.js, GSAP, and Web Audio API, backed by serverless Node.js API routes, Redis state and ELO sorted sets, Pusher Channels WebSockets, and TCGdex + PokéAPI.',
+    highlights: [
+      'Engineered server-authoritative combat with hand/deck redaction, crypto.randomInt RNG, scrypt auth, HMAC-SHA256 httpOnly sessions, and Redis rate limiting.',
+      'Built real-time 1v1 rooms with 5-letter stadium codes, seat locking, spectator camera-flip, live chat via Pusher Channels, and three-tier solo AI Gym Leaders.',
+      'Crafted Three.js 3D elemental VFX, spinning 3D coin flips, interactive holographic card tilt physics, GSAP motion choreography, and procedural Web Audio SFX.',
+      'Implemented a multi-slot Deck Forge with TCGdex/PokéAPI dossiers, 10-element matchup mechanics, 8 tactical Trainer cards, and a Redis Sorted Set ELO leaderboard.',
+    ],
+    tech: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Three.js', 'GSAP', 'Redis', 'Pusher', 'Web Audio API'],
+    liveUrl: 'https://atelier-dex.vercel.app/',
+  },
+  {
+    id: 'boxq',
+    index: '03',
     title: 'BoxQ',
     tagline: 'AI-assisted enterprise procurement & disbursement platform',
     category: 'Full-Stack',
@@ -125,7 +151,7 @@ export const PROJECTS = [
   },
   {
     id: 'grailify',
-    index: '03',
+    index: '04',
     title: 'Grailify',
     tagline: 'Curated sneaker, apparel & collectible marketplace',
     category: 'Full-Stack',
@@ -149,7 +175,7 @@ export const PROJECTS = [
   },
   {
     id: 'coinlens',
-    index: '04',
+    index: '05',
     title: 'CoinLens',
     tagline: 'Real-time cryptocurrency analytics & watchlist terminal',
     category: 'Frontend',
@@ -174,7 +200,7 @@ export const PROJECTS = [
   },
   {
     id: 'planify',
-    index: '05',
+    index: '06',
     title: 'Planify',
     tagline: 'Kanban workspace & collaborative task tracker',
     category: 'Full-Stack',
@@ -198,7 +224,7 @@ export const PROJECTS = [
   },
   {
     id: 'carshroom',
-    index: '06',
+    index: '07',
     title: 'CarShroom',
     tagline: 'Luxury & performance automotive dealership platform',
     category: 'Full-Stack',
@@ -222,7 +248,7 @@ export const PROJECTS = [
   },
   {
     id: 'futbol',
-    index: '07',
+    index: '08',
     title: 'Futbol',
     tagline: 'Interactive football tactics & formation builder',
     category: 'Frontend',
@@ -247,7 +273,7 @@ export const PROJECTS = [
   },
   {
     id: 'muzik',
-    index: '08',
+    index: '09',
     title: 'Muzik',
     tagline: 'Artist discography & synced lyrics explorer',
     category: 'Frontend',
@@ -404,15 +430,15 @@ export const CAPABILITIES = [
 export const TECH_LEDGER = [
   {
     category: 'Frontend',
-    items: ['React 19', 'Next.js 16', 'Vue.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'HTML5 / CSS3'],
+    items: ['React 19', 'Next.js 16', 'Vue.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'Three.js', 'GSAP', 'HTML5 / CSS3'],
   },
   {
     category: 'Backend & Data',
-    items: ['Go (Golang)', 'PHP', 'Laravel', 'Java', 'Spring Boot', 'MySQL', 'MongoDB', 'Supabase'],
+    items: ['Go (Golang)', 'PHP', 'Laravel', 'Java', 'Spring Boot', 'Redis', 'MySQL', 'MongoDB', 'Supabase'],
   },
   {
     category: 'CMS & Integrations',
-    items: ['Headless WordPress', 'Custom REST APIs', 'i18n Routing', 'Mindee AI OCR', 'Xendit', 'GTM'],
+    items: ['Headless WordPress', 'Custom REST APIs', 'Pusher Channels', 'i18n Routing', 'Mindee AI OCR', 'Xendit', 'GTM'],
   },
   {
     category: 'Tooling & Craft',
@@ -430,7 +456,7 @@ export const INTERACTIVE_TECH_NODES = [
     gridPos: [-1, 1],
     pairs: ['react', 'ts', 'tailwind', 'php'],
     matchTerms: ['Next.js'],
-    projects: 'ScaleOcean · Grailify · CoinLens · Planify',
+    projects: 'ScaleOcean · AtelierDex · Grailify · CoinLens',
     detail: 'App Router SSR/ISR & multi-locale i18n storefront architecture.',
   },
   {
@@ -442,7 +468,7 @@ export const INTERACTIVE_TECH_NODES = [
     gridPos: [0, 1],
     pairs: ['nextjs', 'ts', 'tailwind'],
     matchTerms: ['React'],
-    projects: 'ScaleOcean · Futbol · Muzik',
+    projects: 'ScaleOcean · AtelierDex · Futbol · Muzik',
     detail: 'Component systems, custom hooks, and interactive UI state.',
   },
   {
@@ -466,7 +492,7 @@ export const INTERACTIVE_TECH_NODES = [
     gridPos: [-1, 0],
     pairs: ['nextjs', 'react', 'vue', 'tailwind'],
     matchTerms: ['TypeScript'],
-    projects: 'ScaleOcean · BoxQ · Grailify · CoinLens',
+    projects: 'ScaleOcean · AtelierDex · BoxQ · Grailify',
     detail: 'End-to-end type safety across UI components and API contracts.',
   },
   {
@@ -478,7 +504,7 @@ export const INTERACTIVE_TECH_NODES = [
     gridPos: [0, 0],
     pairs: ['nextjs', 'react', 'ts'],
     matchTerms: ['Tailwind'],
-    projects: 'ScaleOcean · Grailify · CoinLens · Planify',
+    projects: 'ScaleOcean · AtelierDex · Grailify · CoinLens',
     detail: 'Design-system tokens, responsive Swiss grids, and lean CSS bundles.',
   },
   {
