@@ -21,7 +21,7 @@ Welcome to my portfolio! I'm **Darren Anthony Beltham**, a passionate Full Stack
 
 1. **Portfolio Website** (React, Tailwind)  
    - A personal portfolio showcasing projects and skills.  
-   - Live: [portfolio.darrenbeltham.com](https://portfolio.darrenbeltham.com)  
+   - Live: [darrenab.vercel.app](https://darrenab.vercel.app/)  
    - Source: [github.com/darrenanthonybeltham/portfolio-darren](https://github.com/darrenanthonybeltham/portfolio-darren)  
 
 2. **E-Commerce Platform** (MERN Stack)  
