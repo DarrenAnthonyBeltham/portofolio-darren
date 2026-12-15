@@ -6,6 +6,8 @@ import PlanifyImg from '../assets/Planify.jpg';
 import CoinLensImg from '../assets/CoinLens.jpg';
 import BoxQImg from '../assets/BoxQ.jpeg';
 import AtelierImg from '../assets/atelier.png';
+import ToolSchoolImg from '../assets/Tool-School.jpeg';
+import LocalKitImg from '../assets/LocalKit.jpeg';
 
 import HashMicroSolutionImg from '../assets/HashMicro-SolutionPage.jpeg';
 import HashMicroProductImg from '../assets/HashMicro-ProductPage.jpeg';
@@ -101,8 +103,59 @@ export const PROJECTS = [
     liveUrl: 'https://scaleocean.com',
   },
   {
-    id: 'atelierdex',
+    id: 'tool-school',
     index: '02',
+    title: 'Tool School',
+    tagline: 'Full-stack technical course platform with a course-scoped AI tutor',
+    category: 'Full-Stack',
+    domain: 'EdTech · Course-Scoped RAG',
+    year: '2026',
+    featured: true,
+    slug: 'toolschool / ai-course-platform',
+    image: ToolSchoolImg,
+    summary:
+      'Full-stack technical course platform combining long-form Markdown chapters, retrieval-augmented AI guidance grounded exclusively in each enrolled course, structured auto-quizzes, a creator studio, and Midtrans/Stripe billing.',
+    challenge:
+      'AI study assistants often leak cross-course context or hallucinate outside material, while multi-role course platforms require strict server-side price recalculation, ACID payment webhook handling, and non-blocking PDF indexing.',
+    architecture:
+      'Strict TypeScript monorepo (pnpm workspaces + Turborepo) isolating Next.js 15 App Router & React 19 web from a Hono Node.js API, PostgreSQL 16 with pgvector HNSW (1536d) and Drizzle ORM, Redis + BullMQ async queues, S3/R2 storage, and Better Auth RBAC.',
+    highlights: [
+      'Engineered course-scoped RAG with Vercel AI SDK & OpenRouter, filtering pgvector HNSW embeddings by course ID before similarity ranking and binding tool arguments to verified server sessions.',
+      'Built Creator Studio pipelines with direct-to-storage presigned PDF uploads, immediate-return BullMQ background chunk indexing, Markdown editing, and revenue analytics.',
+      'Implemented Better Auth RBAC (STUDENT, CREATOR, ADMIN), Redis rate limits with monthly AI quotas, and constant-time verified Midtrans Snap & Stripe Checkout webhooks in single PostgreSQL ACID transactions.',
+      'Shipped structured chapter summaries and auto-quizzes alongside Pino logging, Sentry observability, health probes, and a CI suite covering Vitest, AI evals, and Playwright E2E.',
+    ],
+    tech: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'Hono', 'PostgreSQL', 'pgvector', 'Drizzle ORM', 'Redis', 'BullMQ', 'Better Auth', 'Vercel AI SDK', 'Stripe', 'Midtrans', 'Docker'],
+  },
+  {
+    id: 'localkit',
+    index: '03',
+    title: 'LocalKit',
+    tagline: 'Local-first privacy workbench of 18 zero-upload browser utilities',
+    category: 'Frontend',
+    domain: 'Local-First · Browser Tools',
+    year: '2026',
+    featured: true,
+    slug: 'localkit / local-first-workbench',
+    image: LocalKitImg,
+    summary:
+      'Privacy-first suite of 18 client-side utilities spanning Documents, Work, Study, and Dev—built in a Swiss utilitarian workbench interface where image compression, PDF editing, form detection, invoices, and study tools run 100% in browser memory.',
+    challenge:
+      'Conventional file utilities upload sensitive PDFs, resumes, contracts, and receipts to remote servers, while standalone browser tools lack unified navigation, OS file handling, and seamless cross-tool workflows.',
+    architecture:
+      'Astro, React 19, TypeScript, and Tailwind CSS v4 workbench powered by Web Workers, Canvas / OffscreenCanvas, pdfjs-dist and pdf-lib, IndexedDB persistence, PWA OS file_handlers, and dual Vercel / Cloudflare Pages Gumroad license verification.',
+    highlights: [
+      'Built 18 zero-upload workspaces including Web Worker JPEG/WebP/UPNG compression, binary-search PDF target sizing, AcroForm & flat-layout form auto-detection, vector PDF invoicing, ATS resume scoring, and SM-2 flashcards.',
+      'Designed a central tool registry powering grouped category navigation, a ⌘K / Ctrl+K Command Palette, universal drag-and-drop routing, and PWA OS Launch Queue file handlers.',
+      'Implemented typed IndexedDB cross-tool handoffs (Image Compressor → Invoice Logo, Timesheet → Invoice, ATS Resume → Cover Letter) and a Local Vault inspector with JSON backup and selective wipe.',
+      'Added optional Pro license verification backed by Gumroad using shared server logic across Vercel Functions and Cloudflare Pages Functions.',
+    ],
+    tech: ['Astro', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'Web Workers', 'IndexedDB', 'pdf-lib', 'pdfjs-dist', 'PWA', 'Cloudflare Pages', 'Vercel'],
+    liveUrl: 'https://localkit-seven.vercel.app/',
+  },
+  {
+    id: 'atelierdex',
+    index: '04',
     title: 'AtelierDex',
     tagline: '3D multiplayer Pokémon TCG stadium & real-time ranked arena',
     category: 'Full-Stack',
@@ -127,7 +180,7 @@ export const PROJECTS = [
   },
   {
     id: 'boxq',
-    index: '03',
+    index: '05',
     title: 'BoxQ',
     tagline: 'AI-assisted enterprise procurement & disbursement platform',
     category: 'Full-Stack',
@@ -151,7 +204,7 @@ export const PROJECTS = [
   },
   {
     id: 'grailify',
-    index: '04',
+    index: '06',
     title: 'Grailify',
     tagline: 'Curated sneaker, apparel & collectible marketplace',
     category: 'Full-Stack',
@@ -175,7 +228,7 @@ export const PROJECTS = [
   },
   {
     id: 'coinlens',
-    index: '05',
+    index: '07',
     title: 'CoinLens',
     tagline: 'Real-time cryptocurrency analytics & watchlist terminal',
     category: 'Frontend',
@@ -200,7 +253,7 @@ export const PROJECTS = [
   },
   {
     id: 'planify',
-    index: '06',
+    index: '08',
     title: 'Planify',
     tagline: 'Kanban workspace & collaborative task tracker',
     category: 'Full-Stack',
@@ -224,7 +277,7 @@ export const PROJECTS = [
   },
   {
     id: 'carshroom',
-    index: '07',
+    index: '09',
     title: 'CarShroom',
     tagline: 'Luxury & performance automotive dealership platform',
     category: 'Full-Stack',
@@ -248,7 +301,7 @@ export const PROJECTS = [
   },
   {
     id: 'futbol',
-    index: '08',
+    index: '10',
     title: 'Futbol',
     tagline: 'Interactive football tactics & formation builder',
     category: 'Frontend',
@@ -273,7 +326,7 @@ export const PROJECTS = [
   },
   {
     id: 'muzik',
-    index: '09',
+    index: '11',
     title: 'Muzik',
     tagline: 'Artist discography & synced lyrics explorer',
     category: 'Frontend',
@@ -303,11 +356,11 @@ export const EXPERIENCE = [
     id: 'scaleocean',
     company: 'ScaleOcean',
     role: 'Web Developer',
-    period: 'Apr 2026 – Present',
+    period: 'Apr 2026 – 2026',
     location: 'Jakarta, Indonesia',
-    current: true,
+    current: false,
     summary:
-      'Leading frontend architecture and headless CMS engineering for a multi-market enterprise ERP web platform.',
+      'Led frontend architecture and headless CMS engineering for a multi-market enterprise ERP web platform.',
     bullets: [
       'Spearheaded the complete from-scratch revamp of the ScaleOcean platform and blog using Next.js 16 App Router and React 19.',
       'Engineered a decoupled Headless WordPress CMS with custom PHP REST APIs, establishing a secure content pipeline and strict data sanitization.',
@@ -408,15 +461,15 @@ export const CAPABILITIES = [
     index: '01',
     title: 'Frontend Architecture & UI Craft',
     description:
-      'Building accessible, high-clarity interfaces in React, Next.js App Router, and Vue.js with disciplined component systems, responsive typography, and intentional motion.',
-    deliverables: ['Design Systems', 'Next.js App Router', 'Interactive Dashboards'],
+      'Building accessible, high-clarity interfaces in React, Next.js App Router, Astro, and Vue.js with disciplined component systems, Web Worker client engines, responsive typography, and intentional motion.',
+    deliverables: ['Design Systems', 'Next.js & Astro', 'Local-First Web Apps'],
   },
   {
     index: '02',
-    title: 'Full-Stack & API Engineering',
+    title: 'Full-Stack, AI & API Engineering',
     description:
-      'Architecting dependable REST APIs, relational and document data models, authentication flows, and business automation tools with Go, Laravel, PHP, and Java.',
-    deliverables: ['Go & Laravel APIs', 'MySQL & MongoDB', 'Internal Tools & SaaS'],
+      'Architecting dependable APIs, pgvector RAG pipelines, relational and document schemas, async queues, RBAC auth, and payment integrations with Hono, Node.js, Go, Laravel, PostgreSQL, and Redis.',
+    deliverables: ['Hono, Go & Laravel', 'PostgreSQL + pgvector', 'RAG & Billing Systems'],
   },
   {
     index: '03',
@@ -430,19 +483,19 @@ export const CAPABILITIES = [
 export const TECH_LEDGER = [
   {
     category: 'Frontend',
-    items: ['React 19', 'Next.js 16', 'Vue.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'Three.js', 'GSAP', 'HTML5 / CSS3'],
+    items: ['React 19', 'Next.js 15 / 16', 'Astro', 'Vue.js', 'TypeScript', 'JavaScript', 'Tailwind CSS v4', 'Three.js', 'GSAP', 'Web Workers', 'PWA', 'HTML5 / CSS3'],
   },
   {
     category: 'Backend & Data',
-    items: ['Go (Golang)', 'PHP', 'Laravel', 'Java', 'Spring Boot', 'Redis', 'MySQL', 'MongoDB', 'Supabase'],
+    items: ['Hono (Node.js)', 'Go (Golang)', 'PHP', 'Laravel', 'Java', 'Spring Boot', 'PostgreSQL', 'pgvector', 'Drizzle ORM', 'Redis', 'BullMQ', 'MySQL', 'MongoDB', 'IndexedDB', 'Supabase'],
   },
   {
-    category: 'CMS & Integrations',
-    items: ['Headless WordPress', 'Custom REST APIs', 'Pusher Channels', 'i18n Routing', 'Mindee AI OCR', 'Xendit', 'GTM'],
+    category: 'AI, CMS & Integrations',
+    items: ['Vercel AI SDK', 'OpenRouter', 'Better Auth', 'Stripe', 'Midtrans', 'S3 / R2 / MinIO', 'Headless WordPress', 'Custom REST APIs', 'Pusher Channels', 'i18n Routing', 'Mindee AI OCR', 'Xendit', 'GTM'],
   },
   {
     category: 'Tooling & Craft',
-    items: ['Docker', 'Git', 'Figma', 'Lighthouse / CWV', 'Technical SEO', 'Webpack'],
+    items: ['Turborepo', 'pnpm Workspaces', 'Docker', 'Vitest', 'Playwright', 'Sentry', 'Pino', 'Cloudflare Pages', 'Vercel', 'Git', 'Figma', 'Lighthouse / CWV', 'Technical SEO', 'Webpack'],
   },
 ];
 
@@ -456,7 +509,7 @@ export const INTERACTIVE_TECH_NODES = [
     gridPos: [-1, 1],
     pairs: ['react', 'ts', 'tailwind', 'php'],
     matchTerms: ['Next.js'],
-    projects: 'ScaleOcean · AtelierDex · Grailify · CoinLens',
+    projects: 'ScaleOcean · Tool School · AtelierDex · Grailify',
     detail: 'App Router SSR/ISR & multi-locale i18n storefront architecture.',
   },
   {
@@ -468,7 +521,7 @@ export const INTERACTIVE_TECH_NODES = [
     gridPos: [0, 1],
     pairs: ['nextjs', 'ts', 'tailwind'],
     matchTerms: ['React'],
-    projects: 'ScaleOcean · AtelierDex · Futbol · Muzik',
+    projects: 'ScaleOcean · Tool School · LocalKit · AtelierDex',
     detail: 'Component systems, custom hooks, and interactive UI state.',
   },
   {
@@ -492,7 +545,7 @@ export const INTERACTIVE_TECH_NODES = [
     gridPos: [-1, 0],
     pairs: ['nextjs', 'react', 'vue', 'tailwind'],
     matchTerms: ['TypeScript'],
-    projects: 'ScaleOcean · AtelierDex · BoxQ · Grailify',
+    projects: 'ScaleOcean · Tool School · LocalKit · AtelierDex',
     detail: 'End-to-end type safety across UI components and API contracts.',
   },
   {
@@ -504,7 +557,7 @@ export const INTERACTIVE_TECH_NODES = [
     gridPos: [0, 0],
     pairs: ['nextjs', 'react', 'ts'],
     matchTerms: ['Tailwind'],
-    projects: 'ScaleOcean · AtelierDex · Grailify · CoinLens',
+    projects: 'ScaleOcean · Tool School · LocalKit · AtelierDex',
     detail: 'Design-system tokens, responsive Swiss grids, and lean CSS bundles.',
   },
   {
@@ -562,24 +615,24 @@ export const STACK_LAYERS = [
     id: 'frontend',
     index: '03',
     shortLabel: 'Frontend',
-    title: 'Frontend & Edge Presentation',
-    stack: 'Next.js 16 · React 19 · Vue.js · TypeScript · Tailwind CSS',
-    detail: 'App Router SSR/ISR, i18n routing, and Core Web Vitals optimization (LCP ~1.8s).',
+    title: 'Frontend & Client-Side Engines',
+    stack: 'Next.js 15/16 · React 19 · Astro · Vue.js · TypeScript · Tailwind CSS',
+    detail: 'App Router SSR/ISR, Web Worker file pipelines, i18n routing, and Core Web Vitals (LCP ~1.8s).',
   },
   {
     id: 'api',
     index: '02',
-    shortLabel: 'API & CMS',
-    title: 'API Services & Headless CMS',
-    stack: 'Go (Golang) · Laravel · Headless WordPress REST · PHP · JWT',
-    detail: 'Decoupled content pipelines, custom REST endpoints, and Mindee AI / Xendit integrations.',
+    shortLabel: 'API & AI',
+    title: 'API Services, RAG & Headless CMS',
+    stack: 'Hono · Go · Laravel · Headless WP REST · Vercel AI SDK · Better Auth',
+    detail: 'Course-scoped RAG, async BullMQ workers, Stripe/Midtrans/Xendit webhooks, and sanitized REST APIs.',
   },
   {
     id: 'data',
     index: '01',
     shortLabel: 'Data & Ops',
-    title: 'Data Persistence & Attribution',
-    stack: 'MySQL · MongoDB · Supabase · Docker · GTM',
-    detail: 'Normalized schemas, containerization, and granular marketing attribution telemetry.',
+    title: 'Data Persistence & Infrastructure',
+    stack: 'PostgreSQL + pgvector · Redis · Drizzle · MySQL · IndexedDB · Docker',
+    detail: 'HNSW vector indexes, normalized relational schemas, local-first vaults, and containerized ops.',
   },
 ];

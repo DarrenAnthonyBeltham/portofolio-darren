@@ -92,11 +92,11 @@ export default function Hero({ onFilterByTech }) {
 
             <p className="text-base sm:text-lg leading-[1.65] text-[#141413]/85 max-w-xl">
               I&apos;m <strong className="font-semibold text-[#141413]">{PROFILE.name}</strong>, a
-              full-stack developer and Computer Science candidate at BINUS University (3.62 GPA).
-              Currently architecting Next.js and Headless WordPress platforms at{' '}
-              <strong className="font-semibold text-[#141413]">ScaleOcean</strong>, after shipping
-              multi-market web infrastructure at{' '}
-              <strong className="font-semibold text-[#141413]">HashMicro</strong>.
+              full-stack developer building fast web infrastructure, AI-powered
+              products, and client-side systems. Most recently, I led the from-scratch 0-to-1
+              rebuild of <strong className="font-semibold text-[#141413]">ScaleOcean</strong>&apos;s
+              Next.js and Headless WordPress platform, after optimizing high-traffic regional sites
+              at <strong className="font-semibold text-[#141413]">HashMicro</strong>.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 sm:gap-4">
