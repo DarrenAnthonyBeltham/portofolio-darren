@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowUpRight,
   Check,
@@ -11,6 +10,7 @@ import {
   X,
 } from 'lucide-react';
 import { PROFILE, PROJECTS } from '../data/portfolioData';
+import { useBodyScrollLock, useFocusTrap } from '../hooks/useDialog';
 
 const SECTIONS = [
   { id: 'hero', label: 'Overview & 3D Tech Matrix', hint: 'Top' },
@@ -27,6 +27,8 @@ export default function CommandPalette({ open, onClose, onSelectProject }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [copied, setCopied] = useState(false);
   const inputRef = useRef(null);
+  const panelRef = useRef(null);
+  const listRef = useRef(null);
 
   const commands = useMemo(() => {
     const sectionCmds = SECTIONS.map((s) => ({
@@ -126,27 +128,27 @@ export default function CommandPalette({ open, onClose, onSelectProject }) {
     );
   }, [commands, query]);
 
+  useBodyScrollLock(open);
+  useFocusTrap(open, panelRef);
+
   useEffect(() => {
     if (!open) return undefined;
     setQuery('');
     setActiveIndex(0);
-
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
-    const focusTimer = setTimeout(() => {
-      if (inputRef.current) inputRef.current.focus();
-    }, 20);
-
-    return () => {
-      clearTimeout(focusTimer);
-      document.body.style.overflow = prevOverflow;
-    };
   }, [open]);
 
   useEffect(() => {
     setActiveIndex(0);
   }, [query]);
+
+  // Keep the keyboard-selected row visible in the scrollable results list.
+  useEffect(() => {
+    if (!open) return;
+    const activeRow = listRef.current?.querySelector('[data-active="true"]');
+    if (activeRow && typeof activeRow.scrollIntoView === 'function') {
+      activeRow.scrollIntoView({ block: 'nearest' });
+    }
+  }, [activeIndex, open, filtered.length]);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -179,7 +181,7 @@ export default function CommandPalette({ open, onClose, onSelectProject }) {
     if (type === 'project') return <FolderOpen className="w-3.5 h-3.5 shrink-0" />;
     if (type === 'copy') {
       return copied ? (
-        <Check className="w-3.5 h-3.5 shrink-0 text-[#1F6F4A]" />
+        <Check className="w-3.5 h-3.5 shrink-0 text-success" />
       ) : (
         <Copy className="w-3.5 h-3.5 shrink-0" />
       );
@@ -189,53 +191,42 @@ export default function CommandPalette({ open, onClose, onSelectProject }) {
     return <Compass className="w-3.5 h-3.5 shrink-0" />;
   };
 
+  if (!open) return null;
+
   return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.16 }}
-          onClick={onClose}
-          className="fixed inset-0 z-[90] bg-[#121211]/65 backdrop-blur-sm flex items-start justify-center pt-[12vh] px-4"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Quick command palette"
-        >
-          <motion.div
-            initial={{ opacity: 0, y: 12, scale: 0.985 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 8, scale: 0.985 }}
-            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl bg-[#F4F2EC] border border-[#141413]/20 text-[#141413] shadow-2xl overflow-hidden"
-          >
-            {/* Search Input */}
-            <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[#141413]/12 bg-[#FAF9F5]">
-              <Search className="w-4 h-4 text-[#5A5852] shrink-0" aria-hidden="true" />
+    <div
+      onClick={onClose}
+      className="fixed inset-0 z-[90] bg-charcoal/65 backdrop-blur-sm flex items-start justify-center pt-[12vh] px-4"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Quick command palette"
+    >
+      <div
+        ref={panelRef}
+        tabIndex={-1}
+        onClick={(e) => e.stopPropagation()}
+        className="w-full max-w-xl bg-paper border border-ink/20 text-ink shadow-2xl overflow-hidden focus:outline-none"
+      >            <div className="flex items-center gap-3 px-4 py-3.5 border-b border-ink/12 bg-cream">
+              <Search className="w-4 h-4 text-ink-muted shrink-0" aria-hidden="true" />
               <input
                 ref={inputRef}
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Jump to section, open a case study, or search tech..."
-                className="w-full bg-transparent text-sm text-[#141413] placeholder:text-[#5A5852]/75 focus:outline-none"
+                className="w-full bg-transparent text-sm text-ink placeholder:text-ink-muted/75 focus:outline-none"
               />
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close command palette"
-                className="w-7 h-7 flex items-center justify-center border border-[#141413]/15 text-[#5A5852] hover:text-[#141413] hover:border-[#141413] transition-colors shrink-0"
+                className="w-7 h-7 flex items-center justify-center border border-ink/15 text-ink-muted hover:text-ink hover:border-ink transition-colors shrink-0"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
-            </div>
-
-            {/* Results List */}
-            <div className="max-h-[54vh] overflow-y-auto py-2">
+            </div>            <div ref={listRef} className="max-h-[54dvh] overflow-y-auto py-2">
               {filtered.length === 0 ? (
-                <div className="px-4 py-8 text-center font-mono text-xs text-[#5A5852]">
+                <div className="px-4 py-8 text-center font-mono text-xs text-ink-muted">
                   No matching commands for &ldquo;{query}&rdquo;
                 </div>
               ) : (
@@ -246,18 +237,19 @@ export default function CommandPalette({ open, onClose, onSelectProject }) {
                   return (
                     <React.Fragment key={cmd.id}>
                       {showGroupHeader && (
-                        <div className="px-4 pt-3 pb-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#5A5852]">
+                        <div className="px-4 pt-3 pb-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">
                           {cmd.group}
                         </div>
                       )}
                       <button
                         type="button"
+                        data-active={isActive ? 'true' : undefined}
                         onMouseEnter={() => setActiveIndex(idx)}
                         onClick={cmd.run}
                         className={`w-full px-4 py-2.5 flex items-center justify-between gap-3 text-left transition-colors ${
                           isActive
-                            ? 'bg-[#141413] text-[#F4F2EC]'
-                            : 'text-[#141413] hover:bg-[#EAE6DC]'
+                            ? 'bg-ink text-paper'
+                            : 'text-ink hover:bg-stone-surface'
                         }`}
                       >
                         <span className="flex items-center gap-2.5 text-sm font-medium truncate">
@@ -266,7 +258,7 @@ export default function CommandPalette({ open, onClose, onSelectProject }) {
                         </span>
                         <span
                           className={`font-mono text-[10px] uppercase tracking-wider shrink-0 ${
-                            isActive ? 'text-[#E6A48E]' : 'text-[#5A5852]'
+                            isActive ? 'text-accent-soft' : 'text-ink-muted'
                           }`}
                         >
                           {cmd.meta}
@@ -276,16 +268,11 @@ export default function CommandPalette({ open, onClose, onSelectProject }) {
                   );
                 })
               )}
-            </div>
-
-            {/* Footer Hints */}
-            <div className="px-4 py-2.5 border-t border-[#141413]/12 bg-[#EAE6DC]/60 flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-[#5A5852]">
+            </div>            <div className="px-4 py-2.5 border-t border-ink/12 bg-stone-surface/60 flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-ink-muted">
               <span>↑↓ Navigate · ↵ Open</span>
               <span>ESC Close</span>
             </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+      </div>
+    </div>
   );
 }

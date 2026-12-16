@@ -1,15 +1,20 @@
 {
-  "short_name": "Portfolio",
-  "name": "Darren Anthony Beltham Portfolio",
+  "short_name": "Darren Beltham",
+  "name": "Darren Anthony Beltham — Full-Stack Web Developer",
   "icons": [
     {
-      "src": "logo.png",
-      "sizes": "512x512 192x192 144x144 96x96 72x72 48x48 32x32 16x16",
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
       "type": "image/png"
     }
   ],
-  "start_url": ".",
+  "start_url": "/",
   "display": "standalone",
-  "theme_color": "#0A0F1A",
-  "background_color": "#0A0F1A"
+  "theme_color": "#F4F2EC",
+  "background_color": "#F4F2EC"
 }

@@ -1,32 +1,54 @@
-import GrailifyImg from '../assets/Grailify.jpg';
-import CarShroomImg from '../assets/CarShroom.jpg';
-import FutbolImg from '../assets/futbol.jpg';
-import MuzikImg from '../assets/Muzik.jpg';
-import PlanifyImg from '../assets/Planify.jpg';
-import CoinLensImg from '../assets/CoinLens.jpg';
-import BoxQImg from '../assets/BoxQ.jpeg';
-import AtelierImg from '../assets/atelier.png';
-import ToolSchoolImg from '../assets/Tool-School.jpeg';
-import LocalKitImg from '../assets/LocalKit.jpeg';
+import GrailifyImg from '../assets/Grailify.webp';
+import GrailifySmImg from '../assets/Grailify-sm.webp';
+import GrailifyXsImg from '../assets/Grailify-xs.webp';
+import CarShroomImg from '../assets/CarShroom.webp';
+import CarShroomSmImg from '../assets/CarShroom-sm.webp';
+import CarShroomXsImg from '../assets/CarShroom-xs.webp';
+import FutbolImg from '../assets/futbol.webp';
+import FutbolSmImg from '../assets/futbol-sm.webp';
+import FutbolXsImg from '../assets/futbol-xs.webp';
+import MuzikImg from '../assets/Muzik.webp';
+import MuzikSmImg from '../assets/Muzik-sm.webp';
+import MuzikXsImg from '../assets/Muzik-xs.webp';
+import PlanifyImg from '../assets/Planify.webp';
+import PlanifySmImg from '../assets/Planify-sm.webp';
+import PlanifyXsImg from '../assets/Planify-xs.webp';
+import CoinLensImg from '../assets/CoinLens.webp';
+import CoinLensSmImg from '../assets/CoinLens-sm.webp';
+import CoinLensXsImg from '../assets/CoinLens-xs.webp';
+import BoxQImg from '../assets/BoxQ.webp';
+import BoxQSmImg from '../assets/BoxQ-sm.webp';
+import BoxQXsImg from '../assets/BoxQ-xs.webp';
+import AtelierImg from '../assets/atelier.webp';
+import AtelierSmImg from '../assets/atelier-sm.webp';
+import AtelierXsImg from '../assets/atelier-xs.webp';
+import ToolSchoolImg from '../assets/Tool-School.webp';
+import ToolSchoolSmImg from '../assets/Tool-School-sm.webp';
+import ToolSchoolXsImg from '../assets/Tool-School-xs.webp';
+import LocalKitImg from '../assets/LocalKit.webp';
+import LocalKitSmImg from '../assets/LocalKit-sm.webp';
+import LocalKitXsImg from '../assets/LocalKit-xs.webp';
 
-import HashMicroSolutionImg from '../assets/HashMicro-SolutionPage.jpeg';
-import HashMicroProductImg from '../assets/HashMicro-ProductPage.jpeg';
-import HashMicroAiImg from '../assets/HashMicro-AiAgentPage.jpeg';
-import HashMicroHomeImg from '../assets/HashMicro-Homepage.jpeg';
-import TotalERPHomeImg from '../assets/TotalERP-Homepage.jpeg';
-import TotalERPProductImg from '../assets/TotalERP-ProductPage.jpeg';
-import EquipProductImg from '../assets/EQUIP-ProductPage.jpeg';
-import EquipIndustryImg from '../assets/EQUIP-IndustryPage.jpeg';
+import HashMicroSolutionImg from '../assets/HashMicro-SolutionPage.webp';
+import HashMicroProductImg from '../assets/HashMicro-ProductPage.webp';
+import HashMicroAiImg from '../assets/HashMicro-AiAgentPage.webp';
+import HashMicroHomeImg from '../assets/HashMicro-Homepage.webp';
+import TotalERPHomeImg from '../assets/TotalERP-Homepage.webp';
+import TotalERPProductImg from '../assets/TotalERP-ProductPage.webp';
+import EquipProductImg from '../assets/EQUIP-ProductPage.webp';
+import EquipIndustryImg from '../assets/EQUIP-IndustryPage.webp';
 
-import ScaleOceanHomeImg from '../assets/homepage-scaleocean.jpeg';
-import HomepageAboutUsImg from '../assets/homepage-about-us-scaleocean.jpeg';
-import AboutUsSect2Img from '../assets/about-us-sect2.jpeg';
-import IndustryBentoImg from '../assets/industry-bento.jpeg';
-import SolusiRadarImg from '../assets/solusi-radar.jpeg';
-import ScalemindAiImg from '../assets/Scalemind-AI.jpeg';
-import BlogHomeImg from '../assets/blog-homepage.jpeg';
-import ArticleBlogImg from '../assets/article-blog-scaleocean.jpeg';
-import ProfilePicImg from '../assets/profile-pic.jpeg';
+import ScaleOceanHomeImg from '../assets/homepage-scaleocean.webp';
+import ScaleOceanHomeSmImg from '../assets/homepage-scaleocean-sm.webp';
+import ScaleOceanHomeXsImg from '../assets/homepage-scaleocean-xs.webp';
+import HomepageAboutUsImg from '../assets/homepage-about-us-scaleocean.webp';
+import AboutUsSect2Img from '../assets/about-us-sect2.webp';
+import IndustryBentoImg from '../assets/industry-bento.webp';
+import SolusiRadarImg from '../assets/solusi-radar.webp';
+import ScalemindAiImg from '../assets/Scalemind-AI.webp';
+import BlogHomeImg from '../assets/blog-homepage.webp';
+import ArticleBlogImg from '../assets/article-blog-scaleocean.webp';
+import ProfilePicImg from '../assets/profile-pic.webp';
 
 export const PROFILE = {
   name: 'Darren Anthony Beltham',
@@ -79,6 +101,8 @@ export const PROJECTS = [
   {
     id: 'scaleocean-platform',
     index: '01',
+    trackCode: 'A1',
+    impact: '0-to-1 Multi-Market Rebuild · ID / SG / PH',
     title: 'ScaleOcean Platform',
     tagline: 'Multi-locale enterprise ERP storefront & decoupled Headless CMS',
     category: 'Production',
@@ -88,6 +112,8 @@ export const PROJECTS = [
     archiveSection: true,
     slug: 'scaleocean / production-revamp',
     image: ScaleOceanHomeImg,
+    imageSm: ScaleOceanHomeSmImg,
+    imageXs: ScaleOceanHomeXsImg,
     summary:
       'Complete from-scratch platform and blog rebuild engineered with Next.js 16 App Router, React 19, and a decoupled Headless WordPress PHP REST pipeline serving Indonesia, Singapore, and Philippines.',
     challenge:
@@ -105,6 +131,8 @@ export const PROJECTS = [
   {
     id: 'tool-school',
     index: '02',
+    trackCode: 'A2',
+    impact: 'Course-Scoped pgvector RAG · Full Monorepo',
     title: 'Tool School',
     tagline: 'Full-stack technical course platform with a course-scoped AI tutor',
     category: 'Full-Stack',
@@ -113,6 +141,8 @@ export const PROJECTS = [
     featured: true,
     slug: 'toolschool / ai-course-platform',
     image: ToolSchoolImg,
+    imageSm: ToolSchoolSmImg,
+    imageXs: ToolSchoolXsImg,
     summary:
       'Full-stack technical course platform combining long-form Markdown chapters, retrieval-augmented AI guidance grounded exclusively in each enrolled course, structured auto-quizzes, a creator studio, and Midtrans/Stripe billing.',
     challenge:
@@ -130,6 +160,8 @@ export const PROJECTS = [
   {
     id: 'localkit',
     index: '03',
+    trackCode: 'A3',
+    impact: '18 Zero-Upload Utilities · 100% In-Browser',
     title: 'LocalKit',
     tagline: 'Local-first privacy workbench of 18 zero-upload browser utilities',
     category: 'Frontend',
@@ -138,6 +170,8 @@ export const PROJECTS = [
     featured: true,
     slug: 'localkit / local-first-workbench',
     image: LocalKitImg,
+    imageSm: LocalKitSmImg,
+    imageXs: LocalKitXsImg,
     summary:
       'Privacy-first suite of 18 client-side utilities spanning Documents, Work, Study, and Dev—built in a Swiss utilitarian workbench interface where image compression, PDF editing, form detection, invoices, and study tools run 100% in browser memory.',
     challenge:
@@ -156,6 +190,8 @@ export const PROJECTS = [
   {
     id: 'atelierdex',
     index: '04',
+    trackCode: 'A4',
+    impact: 'Server-Authoritative 3D Multiplayer · Live ELO',
     title: 'AtelierDex',
     tagline: '3D multiplayer Pokémon TCG stadium & real-time ranked arena',
     category: 'Full-Stack',
@@ -163,6 +199,8 @@ export const PROJECTS = [
     year: '2026',
     featured: true,
     image: AtelierImg,
+    imageSm: AtelierSmImg,
+    imageXs: AtelierXsImg,
     summary:
       'Full-stack real-time multiplayer Pokémon TCG web arena pairing Three.js 3D combat VFX, GSAP choreography, and procedural Web Audio SFX with server-authoritative 1v1 rooms, adaptive AI Gym Leaders, and a global ELO ladder.',
     challenge:
@@ -181,6 +219,8 @@ export const PROJECTS = [
   {
     id: 'boxq',
     index: '05',
+    trackCode: 'A5',
+    impact: 'AI OCR Invoice Extraction · Multi-Tier Approvals',
     title: 'BoxQ',
     tagline: 'AI-assisted enterprise procurement & disbursement platform',
     category: 'Full-Stack',
@@ -188,6 +228,8 @@ export const PROJECTS = [
     year: '2026',
     featured: true,
     image: BoxQImg,
+    imageSm: BoxQSmImg,
+    imageXs: BoxQXsImg,
     summary:
       'End-to-end procurement workspace automating vendor requisitions, AI invoice extraction, multi-tier approvals, and payment disbursements.',
     challenge:
@@ -205,6 +247,8 @@ export const PROJECTS = [
   {
     id: 'grailify',
     index: '06',
+    trackCode: 'A6',
+    impact: 'Go REST Commerce API · Normalized MySQL Schema',
     title: 'Grailify',
     tagline: 'Curated sneaker, apparel & collectible marketplace',
     category: 'Full-Stack',
@@ -212,6 +256,8 @@ export const PROJECTS = [
     year: '2025',
     featured: true,
     image: GrailifyImg,
+    imageSm: GrailifySmImg,
+    imageXs: GrailifyXsImg,
     summary:
       'Two-sided commerce storefront pairing a clean Next.js browsing experience with a Go REST API, relational catalog filtering, and JWT authentication.',
     challenge:
@@ -229,6 +275,8 @@ export const PROJECTS = [
   {
     id: 'coinlens',
     index: '07',
+    trackCode: 'A7',
+    impact: 'Live Crypto Valuations · Persistent Watchlists',
     title: 'CoinLens',
     tagline: 'Real-time cryptocurrency analytics & watchlist terminal',
     category: 'Frontend',
@@ -236,6 +284,8 @@ export const PROJECTS = [
     year: '2025',
     featured: true,
     image: CoinLensImg,
+    imageSm: CoinLensSmImg,
+    imageXs: CoinLensXsImg,
     summary:
       'Responsive market intelligence dashboard tracking live token valuations, historical price curves, and personalized asset watchlists.',
     challenge:
@@ -254,6 +304,8 @@ export const PROJECTS = [
   {
     id: 'planify',
     index: '08',
+    trackCode: 'B1',
+    impact: 'Drag-and-Drop Kanban · Go & MySQL Sync',
     title: 'Planify',
     tagline: 'Kanban workspace & collaborative task tracker',
     category: 'Full-Stack',
@@ -261,6 +313,8 @@ export const PROJECTS = [
     year: '2025',
     featured: false,
     image: PlanifyImg,
+    imageSm: PlanifySmImg,
+    imageXs: PlanifyXsImg,
     summary:
       'Streamlined project management SaaS featuring drag-and-drop Kanban boards, team assignments, and persistent Go/MySQL state.',
     challenge:
@@ -278,6 +332,8 @@ export const PROJECTS = [
   {
     id: 'carshroom',
     index: '09',
+    trackCode: 'B2',
+    impact: 'Dealership Catalog · Go & PHP Inventory API',
     title: 'CarShroom',
     tagline: 'Luxury & performance automotive dealership platform',
     category: 'Full-Stack',
@@ -285,6 +341,8 @@ export const PROJECTS = [
     year: '2024',
     featured: false,
     image: CarShroomImg,
+    imageSm: CarShroomSmImg,
+    imageXs: CarShroomXsImg,
     summary:
       'Editorial dealership showcase and inventory management platform combining a responsive catalog frontend with Go and PHP backend services.',
     challenge:
@@ -302,6 +360,8 @@ export const PROJECTS = [
   {
     id: 'futbol',
     index: '10',
+    trackCode: 'B3',
+    impact: 'Interactive Pitch Builder · Lineup Analytics',
     title: 'Futbol',
     tagline: 'Interactive football tactics & formation builder',
     category: 'Frontend',
@@ -309,6 +369,8 @@ export const PROJECTS = [
     year: '2024',
     featured: false,
     image: FutbolImg,
+    imageSm: FutbolSmImg,
+    imageXs: FutbolXsImg,
     summary:
       'Interactive tactical board enabling coaches and analysts to configure formations, inspect lineups, and explore detailed player statistics.',
     challenge:
@@ -327,6 +389,8 @@ export const PROJECTS = [
   {
     id: 'muzik',
     index: '11',
+    trackCode: 'B4',
+    impact: 'Genius API Explorer · Distraction-Free Lyrics',
     title: 'Muzik',
     tagline: 'Artist discography & synced lyrics explorer',
     category: 'Frontend',
@@ -334,6 +398,8 @@ export const PROJECTS = [
     year: '2024',
     featured: false,
     image: MuzikImg,
+    imageSm: MuzikSmImg,
+    imageXs: MuzikXsImg,
     summary:
       'Minimalist music discovery client allowing listeners to search artists, browse discographies, and read formatted lyrics via the Genius API.',
     challenge:
@@ -356,7 +422,7 @@ export const EXPERIENCE = [
     id: 'scaleocean',
     company: 'ScaleOcean',
     role: 'Web Developer',
-    period: 'Apr 2026 – 2026',
+    period: 'Apr 2026 – Dec 2026',
     location: 'Jakarta, Indonesia',
     current: false,
     summary:
@@ -634,5 +700,56 @@ export const STACK_LAYERS = [
     title: 'Data Persistence & Infrastructure',
     stack: 'PostgreSQL + pgvector · Redis · Drizzle · MySQL · IndexedDB · Docker',
     detail: 'HNSW vector indexes, normalized relational schemas, local-first vaults, and containerized ops.',
+  },
+];
+
+export const TURNTABLE_TRACKS = [
+  {
+    id: 'track-scaleocean',
+    projectId: 'scaleocean-platform',
+    trackNo: 'A1',
+    shortLabel: 'A1 · ScaleOcean',
+    title: 'ScaleOcean Platform',
+    subtitle: '0-to-1 Multi-Market Next.js 16 & Headless WP Rebuild',
+    bpm: '33 RPM · ID/SG/PH',
+    grooveRadius: 1.56,
+    armAngle: -0.34,
+    accentNote: 'Production Flagship · Enterprise ERP Storefront',
+  },
+  {
+    id: 'track-toolschool',
+    projectId: 'tool-school',
+    trackNo: 'A2',
+    shortLabel: 'A2 · Tool School',
+    title: 'Tool School',
+    subtitle: 'Course-Scoped pgvector RAG · Hono + BullMQ Monorepo',
+    bpm: '33 RPM · EdTech AI',
+    grooveRadius: 1.32,
+    armAngle: -0.44,
+    accentNote: 'Full-Stack Flagship · Strict TypeScript Monorepo',
+  },
+  {
+    id: 'track-localkit',
+    projectId: 'localkit',
+    trackNo: 'A3',
+    shortLabel: 'A3 · LocalKit',
+    title: 'LocalKit Workbench',
+    subtitle: '18 Zero-Upload Browser Utilities · Astro + React 19',
+    bpm: '45 RPM · Local-First',
+    grooveRadius: 1.08,
+    armAngle: -0.54,
+    accentNote: 'Client-Side Systems · Web Workers & IndexedDB',
+  },
+  {
+    id: 'track-atelierdex',
+    projectId: 'atelierdex',
+    trackNo: 'A4',
+    shortLabel: 'A4 · AtelierDex',
+    title: 'AtelierDex Stadium',
+    subtitle: 'Server-Authoritative 3D Multiplayer TCG · Redis ELO',
+    bpm: '45 RPM · WebGL 3D',
+    grooveRadius: 0.85,
+    armAngle: -0.64,
+    accentNote: 'Interactive 3D · Three.js, GSAP & Pusher Channels',
   },
 ];
