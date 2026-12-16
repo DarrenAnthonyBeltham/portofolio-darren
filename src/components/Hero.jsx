@@ -58,7 +58,7 @@ function StageSkeleton({ onInteract }) {
           ))}
         </div>
         <span className="relative z-10 mt-5 font-mono text-[10px] uppercase tracking-[0.16em] text-accent-soft">
-          Tap or Scroll to Launch 3D Stage
+          Move, Tap or Scroll to Launch 3D Stage
         </span>
       </div>
       <div className="px-3 sm:px-4 py-3.5 border-t border-white/10 bg-charcoal-raised space-y-3">
@@ -113,38 +113,25 @@ export default function Hero({
       setStageReady(true);
     };
 
-    // Any real user interaction (touch, click, mouse move, scroll, keypress)
-    // immediately boots the full 3D WebGL stage.
+    // Any real user interaction (cursor move, wheel, touch, click, scroll, keypress)
+    // immediately boots the full 3D WebGL stage without blocking initial TBT.
     const onFirstGesture = () => activate();
+    window.addEventListener('pointermove', onFirstGesture, { passive: true, once: true });
     window.addEventListener('pointerdown', onFirstGesture, { passive: true, once: true });
     window.addEventListener('touchstart', onFirstGesture, { passive: true, once: true });
     window.addEventListener('mousemove', onFirstGesture, { passive: true, once: true });
+    window.addEventListener('wheel', onFirstGesture, { passive: true, once: true });
     window.addEventListener('keydown', onFirstGesture, { passive: true, once: true });
     window.addEventListener('scroll', onFirstGesture, { passive: true, once: true });
 
-    // On desktop viewports, also auto-hydrate after idle; on mobile/tablet,
-    // wait for first user gesture so initial mobile CPU TBT stays near 0 ms.
-    let idleId = null;
-    let timerId = null;
-    const isDesktop = typeof window !== 'undefined' && window.innerWidth >= 1024;
-    if (isDesktop) {
-      if ('requestIdleCallback' in window) {
-        idleId = window.requestIdleCallback(activate, { timeout: 1800 });
-      } else {
-        timerId = window.setTimeout(activate, 1000);
-      }
-    }
-
     return () => {
+      window.removeEventListener('pointermove', onFirstGesture);
       window.removeEventListener('pointerdown', onFirstGesture);
       window.removeEventListener('touchstart', onFirstGesture);
       window.removeEventListener('mousemove', onFirstGesture);
+      window.removeEventListener('wheel', onFirstGesture);
       window.removeEventListener('keydown', onFirstGesture);
       window.removeEventListener('scroll', onFirstGesture);
-      if (idleId !== null && 'cancelIdleCallback' in window) {
-        window.cancelIdleCallback(idleId);
-      }
-      if (timerId !== null) window.clearTimeout(timerId);
     };
   }, []);
 
